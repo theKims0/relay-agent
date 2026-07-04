@@ -1,0 +1,5 @@
+{
+  "summary": "Relay Agent SDK untuk Go. Satu file yang bisa diintegrasikan ke project Go/Gin/Echo/Fiber apapun, dengan goroutine dan auto-reconnect.",
+  "updatedAt": "2026-07-02T14:01:57.553241Z",
+  "userFacing": true
+}

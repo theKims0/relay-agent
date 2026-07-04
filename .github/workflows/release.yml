@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"   # Trigger saat push tag seperti v1.0.0
+
+permissions:
+  contents: write  # Dibutuhkan untuk membuat GitHub Release
+
+jobs:
+  build-and-release:
+    name: Build & Upload Binaries
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Get version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+
+      - name: Build all platforms
+        run: |
+          APP="relay-agent"
+          mkdir -p dist
+
+          build() {
+            GOOS=$1 GOARCH=$2 go build \
+              -ldflags="-s -w -X main.version=${GITHUB_REF_NAME#v}" \
+              -o "dist/${APP}-${1}-${2}${3}" .
+            echo "  ✅ dist/${APP}-${1}-${2}${3}"
+          }
+
+          # macOS
+          build darwin  arm64 ""
+          build darwin  amd64 ""
+
+          # Linux
+          build linux   amd64 ""
+          build linux   arm64 ""
+
+          # Windows
+          build windows amd64 ".exe"
+
+          ls -lh dist/
+
+      - name: Create GitHub Release & Upload Binaries
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Relay Agent ${{ steps.version.outputs.VERSION }}"
+          body: |
+            ## 🚀 Relay Agent ${{ steps.version.outputs.VERSION }}
+
+            ### Download & Jalankan
+
+            **Windows (PowerShell):**
+            ```powershell
+            Invoke-WebRequest -Uri "https://github.com/${{ github.repository }}/releases/latest/download/relay-agent-windows-amd64.exe" -OutFile "relay-agent.exe"
+            .\relay-agent.exe
+            ```
+
+            **macOS / Linux:**
+            ```bash
+            # macOS Apple Silicon (M1/M2/M3)
+            curl -L "https://github.com/${{ github.repository }}/releases/latest/download/relay-agent-darwin-arm64" -o relay-agent
+            chmod +x relay-agent && ./relay-agent
+
+            # macOS Intel
+            curl -L "https://github.com/${{ github.repository }}/releases/latest/download/relay-agent-darwin-amd64" -o relay-agent
+            chmod +x relay-agent && ./relay-agent
+
+            # Linux x86_64
+            curl -L "https://github.com/${{ github.repository }}/releases/latest/download/relay-agent-linux-amd64" -o relay-agent
+            chmod +x relay-agent && ./relay-agent
+            ```
+
+            ### Pertama kali jalankan
+            Wizard interaktif akan muncul otomatis untuk mengisi:
+            - `Project ID` — dari dashboard Relay
+            - `Server URL` — URL relay server kamu
+            - `Target URL` — URL service lokal kamu (contoh: `http://localhost:8080`)
+
+            Konfigurasi disimpan ke `relay.json` secara otomatis.
+          files: |
+            dist/relay-agent-darwin-arm64
+            dist/relay-agent-darwin-amd64
+            dist/relay-agent-linux-amd64
+            dist/relay-agent-linux-arm64
+            dist/relay-agent-windows-amd64.exe
+          draft: false
+          prerelease: false

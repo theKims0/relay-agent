@@ -1,0 +1,15 @@
+# Binary hasil build lokal
+relay-agent
+relay-agent.exe
+dist/
+
+# File konfigurasi (berisi data sensitif — jangan di-commit)
+relay.json
+
+# macOS
+.DS_Store
+
+# Go
+*.test
+*.out
+vendor/
