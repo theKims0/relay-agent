@@ -20,11 +20,11 @@ Pilih file yang sesuai dengan sistem operasi Anda dengan mengklik tautan di bawa
 
 | Sistem Operasi | Arsitektur | File Download |
 |---|---|---|
-| 🍏 **macOS** | Apple Silicon (M1/M2/M3) | [⬇️ relay-agent-darwin-arm64](./dist/relay-agent-darwin-arm64?raw=true) |
-| 🍏 **macOS** | Intel | [⬇️ relay-agent-darwin-amd64](./dist/relay-agent-darwin-amd64?raw=true) |
-| 🐧 **Linux** | 64-bit (x86_64) | [⬇️ relay-agent-linux-amd64](./dist/relay-agent-linux-amd64?raw=true) |
-| 🐧 **Linux** | ARM 64-bit (Server) | [⬇️ relay-agent-linux-arm64](./dist/relay-agent-linux-arm64?raw=true) |
-| 🪟 **Windows** | 64-bit (x64) | [⬇️ relay-agent-windows-amd64.exe](./dist/relay-agent-windows-amd64.exe?raw=true) |
+| 🍏 **macOS** | Apple Silicon (M1/M2/M3) | [⬇️ relay-agent-darwin-arm64](https://github.com/theKims0/relay-agent/raw/main/dist/relay-agent-darwin-arm64) |
+| 🍏 **macOS** | Intel | [⬇️ relay-agent-darwin-amd64](https://github.com/theKims0/relay-agent/raw/main/dist/relay-agent-darwin-amd64) |
+| 🐧 **Linux** | 64-bit (x86_64) | [⬇️ relay-agent-linux-amd64](https://github.com/theKims0/relay-agent/raw/main/dist/relay-agent-linux-amd64) |
+| 🐧 **Linux** | ARM 64-bit (Server) | [⬇️ relay-agent-linux-arm64](https://github.com/theKims0/relay-agent/raw/main/dist/relay-agent-linux-arm64) |
+| 🪟 **Windows** | 64-bit (x64) | [⬇️ relay-agent-windows-amd64.exe](https://github.com/theKims0/relay-agent/raw/main/dist/relay-agent-windows-amd64.exe) |
 
 *(Catatan: Sesuaikan tautan download di atas jika proyek ini diunggah ke GitHub Releases)*
 
